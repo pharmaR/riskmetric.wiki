@@ -52,10 +52,16 @@ line of their expression immediately followed by the `UseMethod` call for
 dispatch (see examples [here](https://github.com/pharmaR/riskmetric/blob/5c57b124f610951fa08bf3c5c89974836be9b3ae/R/assess_security.R#L15) and [here](https://github.com/pharmaR/riskmetric/blob/5c57b124f610951fa08bf3c5c89974836be9b3ae/R/pkg_ref_cache_security.R#L8)).
 
 There is also a mechanism to throttle the number of times a user is prompted to
-install a package. A [package-level option](https://github.com/pharmaR/riskmetric/blob/5c57b124f610951fa08bf3c5c89974836be9b3ae/R/options.R#L4) should be set in the pattern of `skip_{dependency_name}_install`. 
+install a package. A [package-level option](https://github.com/pharmaR/riskmetric/blob/5c57b124f610951fa08bf3c5c89974836be9b3ae/R/options.R#L4) should be set in the pattern of `skip_{dependency_name}_install` to ensure a user is only prompted to install the package once per session. 
 
 
 ### Implementation Consistency Checks
 
-A set of 
+A unit test has been added to ensure additional `Suggests`-backed assessment 
+functions and their associated metrics are added according to the design 
+specification described above. There is a [series of checks](https://github.com/pharmaR/riskmetric/blob/cac94991d3cd0bce79d7012b9f2d5a64a2059726/tests/testthat/test_suggests_assessments.R#L17-L60)
+that confirm package-level options are set correctly, `attributes` are correctly
+set on the `assessment_*` generics, and that `validate_suggests_install` is 
+appropriately called in the `assessment_*` and `pkg_ref_cache.*` generics. This
+test will need to be kept up to date with any changes to the design spec. 
 

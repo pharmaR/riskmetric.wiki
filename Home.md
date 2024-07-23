@@ -1,1 +1,12 @@
-Welcome to the riskmetric wiki!
+## Welcome to the riskmetric wiki!
+
+
+## Guidelines for contributing to the package
+
+
+### An assessment
+
+
+### Fixing bugs
+
+
